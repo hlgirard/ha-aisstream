@@ -11,15 +11,38 @@ Live AIS ship tracking for Home Assistant using [aisstream.io](https://aisstream
 
 ## Installation
 
-1. In the Marketplace, search for **AISStream** and download it.
-2. Restart Home Assistant.
-3. *Settings → Devices & services → Add integration → AISStream*. Enter your free aisstream.io API key, a region name and a circle on the map. The bounding box of the circle is monitored.
+### Marketplace (recommended)
+
+[![Open your Home Assistant instance and open this repository in the Marketplace.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=hlgirard&repository=ha-aisstream&category=integration)
+
+1. In Home Assistant, open the **Marketplace** and search for **AISStream**.
+2. Open it and select **Download**.
+3. Restart Home Assistant.
+
+<details>
+<summary>Fallback: add it from a link</summary>
+
+If the integration doesn't show up in search, add it to the Marketplace by
+hand:
+
+1. In the **Marketplace**, click on "Add from link"
+2. Enter `https://github.com/hlgirard/ha-aisstream`
+3. Follow the steps above to download it and restart Home Assistant.
+
+</details>
+
+### Manual
+
+Copy `custom_components/aisstream` into your Home Assistant
+`config/custom_components` directory and restart.
+
+### Setup
+
+Go to **Settings → Devices & services → Add integration → AISStream**. Enter your free aisstream.io API key, a region name and a circle on the map. The bounding box of the circle is monitored.
 
 The first connection can take up to a minute. The aisstream.io handshake currently takes 7–16 s.
 
 No Lovelace resource needs to be added: the integration serves and registers the card itself.
-
-If AISStream doesn't show up in the Marketplace search, add it as a custom repository instead: Marketplace → ⋮ → *Custom repositories*, add `https://github.com/hlgirard/ha-aisstream` as an **Integration**, then install **AISStream** and continue from step 2.
 
 ## Map card
 
