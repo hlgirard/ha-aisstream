@@ -1364,7 +1364,7 @@ if (!customElements.get("aisstream-map-card")) {
     name: "AIS ship map",
     description: "Live ship positions and tracks from the AISStream integration",
     preview: false,
-    documentationURL: "https://github.com/hlgirard/hacs-aisstream",
+    documentationURL: "https://github.com/hlgirard/ha-aisstream",
   });
   console.info(`%c AISSTREAM-MAP-CARD %c ${CARD_VERSION} `, "color:#fff;background:#2f6fd6", "");
 }

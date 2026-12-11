@@ -11,13 +11,15 @@ Live AIS ship tracking for Home Assistant using [aisstream.io](https://aisstream
 
 ## Installation
 
-1. In HACS → ⋮ → *Custom repositories*, add this repository as an **Integration**, then install **AISStream**.
+1. In the Marketplace, search for **AISStream** and download it.
 2. Restart Home Assistant.
 3. *Settings → Devices & services → Add integration → AISStream*. Enter your free aisstream.io API key, a region name and a circle on the map. The bounding box of the circle is monitored.
 
 The first connection can take up to a minute. The aisstream.io handshake currently takes 7–16 s.
 
 No Lovelace resource needs to be added: the integration serves and registers the card itself.
+
+If AISStream doesn't show up in the Marketplace search, add it as a custom repository instead: Marketplace → ⋮ → *Custom repositories*, add `https://github.com/hlgirard/ha-aisstream` as an **Integration**, then install **AISStream** and continue from step 2.
 
 ## Map card
 
