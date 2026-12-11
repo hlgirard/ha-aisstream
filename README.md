@@ -99,8 +99,8 @@ The database lives at `/config/aisstream_<entry_id>.db` and is deleted when the 
 ## Development
 
 ```bash
-uv venv --python 3.14 .venv && uv pip install --python .venv/bin/python -r requirements_test.txt
-.venv/bin/python -m pytest
+uv sync
+uv run pytest
 
 cd frontend && npm install && npm run typecheck && npm run build   # writes custom_components/aisstream/frontend/
 ```
