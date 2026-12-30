@@ -1,4 +1,4 @@
-"""Diagnostics for AIS Map."""
+"""Diagnostics for Open Waters AIS."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""Base entities for AIS Map."""
+"""Base entities for Open Waters AIS."""
 
 from __future__ import annotations
 

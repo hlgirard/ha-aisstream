@@ -1,4 +1,4 @@
-"""Config flow for AIS Map."""
+"""Config flow for Open Waters AIS."""
 
 from __future__ import annotations
 
