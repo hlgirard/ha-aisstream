@@ -46,6 +46,10 @@ def test_parse_time_utc() -> None:
     ts = parse_time_utc("2026-11-22 23:41:12.123456789 +0000 UTC")
     assert ts is not None
     assert abs(ts - 1795390872.123456) < 1e-3
+    # The v1 stream sends ISO 8601 timestamps.
+    iso = parse_time_utc("2026-12-30T19:24:29.594601067Z")
+    assert iso is not None
+    assert abs(iso - 1798658669.594601) < 1e-3
     assert parse_time_utc("garbage") is None
 
 

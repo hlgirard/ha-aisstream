@@ -3,14 +3,14 @@
     "step": {
       "user": {
         "title": "Monitor a region with Open Waters AIS",
-        "description": "Get a free token at {url}. Ships within the bounding box of the circle are tracked. Connecting can take up to a minute.",
+        "description": "Get a free token at {url}, or leave it empty to listen anonymously with lower limits. Ships within the bounding box of the circle are tracked. Connecting can take up to a minute.",
         "data": {
-          "api_key": "Token",
+          "api_key": "Token (optional)",
           "region_name": "Region name",
           "location": "Region"
         },
         "data_description": {
-          "api_key": "Your Open Waters AIS token.",
+          "api_key": "Your Open Waters AIS token. Empty means anonymous access.",
           "region_name": "Name of the region device and its entities.",
           "location": "Vessels inside the square around this circle are tracked."
         }
@@ -18,29 +18,29 @@
       "reconfigure": {
         "title": "Change region",
         "data": {
-          "api_key": "Token",
+          "api_key": "Token (optional)",
           "region_name": "Region name",
           "location": "Region"
         },
         "data_description": {
-          "api_key": "Your Open Waters AIS token.",
+          "api_key": "Your Open Waters AIS token. Empty means anonymous access.",
           "region_name": "Name of the region device and its entities.",
           "location": "Vessels inside the square around this circle are tracked."
         }
       },
       "reauth_confirm": {
         "title": "Re-enter the Open Waters AIS token",
-        "description": "Open Waters AIS keeps rejecting the subscription for {region}. Enter a valid token (from {url}).",
+        "description": "Open Waters AIS keeps rejecting the subscription for {region}. Enter a valid token (from {url}), or leave it empty to listen anonymously.",
         "data": {
-          "api_key": "Token"
+          "api_key": "Token (optional)"
         },
         "data_description": {
-          "api_key": "Your Open Waters AIS token."
+          "api_key": "Your Open Waters AIS token. Empty means anonymous access."
         }
       }
     },
     "error": {
-      "invalid_auth": "Open Waters AIS closed the connection without confirming the subscription. Check the token.",
+      "invalid_auth": "Open Waters AIS rejected the token or the subscription. Check the token.",
       "cannot_connect": "Could not connect to Open Waters AIS.",
       "unknown": "Unexpected error."
     },

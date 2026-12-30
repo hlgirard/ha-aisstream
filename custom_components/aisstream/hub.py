@@ -74,7 +74,7 @@ class AisStreamHub:
         """Initialise from a config entry."""
         self.hass = hass
         self.entry = entry
-        self.api_key: str = entry.data[CONF_API_KEY]
+        self.api_key: str = entry.data.get(CONF_API_KEY, "")
         self.region_name: str = entry.data.get(CONF_REGION_NAME) or entry.title
         self.boxes: list[list[list[float]]] = entry.data[CONF_BOXES]
         options = entry.options
@@ -101,11 +101,12 @@ class AisStreamHub:
         self.region_device_id: str | None = None
         self.client = AisStreamClient(
             async_get_clientsession(hass),
-            lambda: build_subscription(self.api_key, self.boxes),
+            lambda: build_subscription(self.boxes),
             self._on_message,
             self._on_status,
             name=self.region_name,
             on_auth_failed=self._on_auth_failed,
+            token=self.api_key,
         )
         # When the connection went down (monotonic); set until the first connect.
         self.disconnected_since: float | None = time.monotonic()

@@ -288,9 +288,13 @@ def _dims(dim: Any) -> tuple[int | None, ...] | None:
 
 
 def parse_time_utc(value: Any) -> float | None:
-    """Parse MetaData.time_utc, e.g. '2026-11-22 23:41:12.123456789 +0000 UTC'."""
+    """Parse a timestamp: aisstream 'time_utc' or the v1 stream's ISO 8601 `time`."""
     if not isinstance(value, str):
         return None
+    try:
+        return datetime.fromisoformat(value.replace("Z", "+00:00")).timestamp()
+    except ValueError:
+        pass
     try:
         date_part, time_part, offset = value.split(" ")[:3]
         if "." in time_part:
