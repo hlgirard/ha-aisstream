@@ -118,7 +118,7 @@ const HELPERS: Record<string, string> = {
   entry_id: "Leave empty if you have a single region",
   map_labels: "Simple base map only",
   hide_stationary: "Initial state of the on-map toggle",
-  show_favorites: "Even when filtered out, stopped or not heard recently",
+  show_favorites: "Also ignore stopped/stale filters; favorites always ignore the category filter",
   stale_minutes: "Favorites stay on the map, faded",
   moving_stale_minutes: "Last speed over 1 kn: reception gaps are common under way",
   show_names: "Hidden where they would overlap; zoom in to see more",

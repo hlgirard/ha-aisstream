@@ -61,7 +61,7 @@ track_minutes: 5     # track length behind each vessel (longer history: favorite
 | `show_tracks` | `true` | Draw tracks |
 | `show_names` | `false` | Vessel names next to the icons. Names that would overlap another name or icon are hidden and reappear as you zoom in; favorites and moving vessels win |
 | `hide_stationary` | `false` | Start with stopped vessels hidden. The **Hide stopped** button on the map toggles this (see below) |
-| `show_favorites` | `true` | Always show favorites, ignoring filters |
+| `show_favorites` | `true` | Always show favorites, ignoring filters; favorites always ignore the category filter |
 | `base` | `simple` | `simple` (minimal map following the HA dark mode), `simple-light`, `simple-dark`, or `osm` (detailed OpenStreetMap) |
 | `map_labels` | `true` | Place names on the simple map |
 | `seamarks` | `true` | OpenSeaMap seamark overlay (buoys, lights, channels) |
