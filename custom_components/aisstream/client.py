@@ -1,4 +1,4 @@
-"""Websocket client for aisstream.io (no Home Assistant imports)."""
+"""Websocket client for Open Waters AIS (no Home Assistant imports)."""
 
 from __future__ import annotations
 
@@ -41,8 +41,8 @@ class CannotConnect(AisStreamError):
 class InvalidSubscription(AisStreamError):
     """The server closed the connection without confirming the subscription.
 
-    aisstream.io does not send error messages: a bad API key or malformed
-    subscription results in the connection being closed without a
+    Open Waters does not send error messages on the /v0 stream: a bad token or
+    malformed subscription results in the connection being closed without a
     SubscriptionConfirmation.
     """
 
@@ -158,10 +158,10 @@ class AisStreamClient:
         if value != self.connected:
             self.connected = value
             if log and value and self.connect_count > 1:
-                _LOGGER.info("%s: connection to aisstream.io restored", self.name)
+                _LOGGER.info("%s: connection to Open Waters AIS restored", self.name)
             elif log and not value:
                 _LOGGER.info(
-                    "%s: connection to aisstream.io lost (%s), reconnecting",
+                    "%s: connection to Open Waters AIS lost (%s), reconnecting",
                     self.name,
                     self.last_error or "closed by server",
                 )
@@ -185,8 +185,8 @@ class AisStreamClient:
                 _LOGGER.debug("%s: subscription rejected: %s", self.name, err)
                 if self.rejections == AUTH_FAIL_THRESHOLD:
                     _LOGGER.warning(
-                        "%s: aisstream.io rejected the subscription %d times in a row."
-                        " Check the API key",
+                        "%s: Open Waters AIS rejected the subscription %d times in a row."
+                        " Check the token",
                         self.name,
                         self.rejections,
                     )

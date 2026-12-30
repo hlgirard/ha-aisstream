@@ -1,4 +1,4 @@
-"""Config flow for AISStream."""
+"""Config flow for AIS Map."""
 
 from __future__ import annotations
 
@@ -47,6 +47,7 @@ from .const import (
     DEFAULT_RETENTION_HOURS,
     DEFAULT_STALE_MINUTES,
     DOMAIN,
+    PROVIDER_URL,
     SUBENTRY_FAVORITE,
 )
 from .models import circle_to_box
@@ -67,7 +68,7 @@ async def _validate(flow: ConfigFlow, api_key: str, boxes: list) -> dict[str, st
     except CannotConnect:
         errors["base"] = "cannot_connect"
     except Exception:
-        _LOGGER.exception("Unexpected error validating aisstream subscription")
+        _LOGGER.exception("Unexpected error validating Open Waters subscription")
         errors["base"] = "unknown"
     return errors
 
@@ -78,7 +79,7 @@ class AisStreamConfigFlow(ConfigFlow, domain=DOMAIN):
     VERSION = 1
 
     async def async_step_user(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
-        """Ask for the API key and region."""
+        """Ask for the token and region."""
         errors: dict[str, str] = {}
         if user_input is not None:
             loc = user_input[CONF_LOCATION]
@@ -107,7 +108,7 @@ class AisStreamConfigFlow(ConfigFlow, domain=DOMAIN):
                     },
                 )
 
-        # Reuse the API key of an existing entry as a default.
+        # Reuse the token of an existing entry as a default.
         existing = self._async_current_entries()
         default_key = existing[0].data[CONF_API_KEY] if existing else ""
         schema = vol.Schema(
@@ -130,17 +131,17 @@ class AisStreamConfigFlow(ConfigFlow, domain=DOMAIN):
             step_id="user",
             data_schema=self.add_suggested_values_to_schema(schema, user_input),
             errors=errors,
-            description_placeholders={"url": "https://aisstream.io"},
+            description_placeholders={"url": PROVIDER_URL},
         )
 
     async def async_step_reauth(self, entry_data: Mapping[str, Any]) -> ConfigFlowResult:
-        """aisstream.io keeps rejecting the subscription."""
+        """Open Waters keeps rejecting the subscription."""
         return await self.async_step_reauth_confirm()
 
     async def async_step_reauth_confirm(
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
-        """Ask for a new API key."""
+        """Ask for a new token."""
         entry = self._get_reauth_entry()
         errors: dict[str, str] = {}
         if user_input is not None:
@@ -148,7 +149,7 @@ class AisStreamConfigFlow(ConfigFlow, domain=DOMAIN):
             errors = await _validate(self, api_key, entry.data[CONF_BOXES])
             if not errors:
                 if api_key == entry.data[CONF_API_KEY]:
-                    # Same key (aisstream.io was down): the update listener
+                    # Same token (Open Waters was down): the update listener
                     # won't fire, so reconnect now.
                     self.hass.config_entries.async_schedule_reload(entry.entry_id)
                 # Otherwise the update listener reloads the entry.
@@ -165,13 +166,13 @@ class AisStreamConfigFlow(ConfigFlow, domain=DOMAIN):
                 }
             ),
             errors=errors,
-            description_placeholders={"region": entry.title, "url": "https://aisstream.io"},
+            description_placeholders={"region": entry.title, "url": PROVIDER_URL},
         )
 
     async def async_step_reconfigure(
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
-        """Change the API key or region."""
+        """Change the token or region."""
         entry = self._get_reconfigure_entry()
         errors: dict[str, str] = {}
         if user_input is not None:

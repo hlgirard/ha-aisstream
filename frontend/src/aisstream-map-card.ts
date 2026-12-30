@@ -213,6 +213,9 @@ class AisStreamMapCard extends LitElement {
       worldCopyJump: true,
     }).setView([0, 0], 2);
     this._map.attributionControl.setPrefix(false);
+    this._map.attributionControl.addAttribution(
+      'AIS data: <a href="https://openwaters.io/ais/">Open Waters AIS</a> · <a href="https://www.aishub.net">AISHub</a>'
+    );
     // Vector base map goes under the raster tile pane (seamarks stay on top).
     this._map.createPane("basemap").style.zIndex = "150";
     // Name labels just below the ship icons.
@@ -1361,8 +1364,8 @@ if (!customElements.get("aisstream-map-card")) {
   (window as any).customCards = (window as any).customCards || [];
   (window as any).customCards.push({
     type: "aisstream-map-card",
-    name: "AIS ship map",
-    description: "Live ship positions and tracks from the AISStream integration",
+    name: "AIS Map",
+    description: "Live ship positions and tracks from the AIS Map integration",
     preview: false,
     documentationURL: "https://github.com/hlgirard/ha-aisstream",
   });

@@ -1,4 +1,4 @@
-"""The AISStream integration."""
+"""The AIS Map integration."""
 
 from __future__ import annotations
 
