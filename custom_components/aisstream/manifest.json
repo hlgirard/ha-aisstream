@@ -1,6 +1,6 @@
 {
   "domain": "aisstream",
-  "name": "AIS Map",
+  "name": "Open Waters AIS",
   "codeowners": [
     "@hlgirard"
   ],

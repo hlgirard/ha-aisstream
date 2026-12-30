@@ -1,4 +1,4 @@
-"""Connection status for AIS Map."""
+"""Connection status for Open Waters AIS."""
 
 from __future__ import annotations
 

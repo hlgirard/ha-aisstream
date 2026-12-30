@@ -961,7 +961,7 @@ svg.leaflet-image-layer.leaflet-interactive path {\r
         color: var(--primary-color, #03a9f4);
         font-size: 12px;
       }
-    `];customElements.get("aisstream-map-card")||(customElements.define("aisstream-map-card",G),window.customCards=window.customCards||[],window.customCards.push({type:"aisstream-map-card",name:"AIS Map",description:"Live ship positions and tracks from the AIS Map integration",preview:!1,documentationURL:"https://github.com/hlgirard/ha-aisstream"}),console.info(`%c AISSTREAM-MAP-CARD %c ${Fe} `,"color:#fff;background:#2f6fd6",""));
+    `];customElements.get("aisstream-map-card")||(customElements.define("aisstream-map-card",G),window.customCards=window.customCards||[],window.customCards.push({type:"aisstream-map-card",name:"Open Waters AIS",description:"Live ship positions and tracks from the Open Waters AIS integration",preview:!1,documentationURL:"https://github.com/hlgirard/ha-aisstream"}),console.info(`%c AISSTREAM-MAP-CARD %c ${Fe} `,"color:#fff;background:#2f6fd6",""));
 /*! Bundled license information:
 
 @lit/reactive-element/css-tag.js:

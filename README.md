@@ -1,4 +1,4 @@
-# AIS Map for Home Assistant
+# Open Waters AIS for Home Assistant
 
 Live AIS ship tracking for Home Assistant using [Open Waters AIS](https://openwaters.io/ais/), with a map card that shows ships and their tracks over OpenSeaMap.
 
@@ -15,7 +15,7 @@ Live AIS ship tracking for Home Assistant using [Open Waters AIS](https://openwa
 
 [![Open your Home Assistant instance and open this repository in the Marketplace.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=hlgirard&repository=ha-aisstream&category=integration)
 
-1. In Home Assistant, open the **Marketplace** and search for **AIS Map**.
+1. In Home Assistant, open the **Marketplace** and search for **Open Waters AIS**.
 2. Open it and select **Download**.
 3. Restart Home Assistant.
 
@@ -38,7 +38,7 @@ Copy `custom_components/aisstream` into your Home Assistant
 
 ### Setup
 
-Go to **Settings → Devices & services → Add integration → AIS Map**. Enter a region name and a circle on the map; the bounding box of the circle is monitored. Optionally enter a free [Open Waters AIS token](https://openwaters.io/ais/) (create a free account to get one; it never expires) for higher stream limits — without a token the integration listens anonymously.
+Go to **Settings → Devices & services → Add integration → Open Waters AIS**. Enter a region name and a circle on the map; the bounding box of the circle is monitored. Optionally enter a free [Open Waters AIS token](https://openwaters.io/ais/) (create a free account to get one; it never expires) for higher stream limits — without a token the integration listens anonymously.
 
 The first connection can take up to a minute.
 
@@ -46,7 +46,7 @@ No Lovelace resource needs to be added: the integration serves and registers the
 
 ## Map card
 
-Add the card from the dashboard's card picker ("AIS Map"); all options are available in its visual editor. In YAML:
+Add the card from the dashboard's card picker ("Open Waters AIS"); all options are available in its visual editor. In YAML:
 
 ```yaml
 type: custom:aisstream-map-card

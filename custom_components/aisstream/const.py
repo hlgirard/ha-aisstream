@@ -1,4 +1,4 @@
-"""Constants for the AIS Map integration."""
+"""Constants for the Open Waters AIS integration."""
 
 from __future__ import annotations
 

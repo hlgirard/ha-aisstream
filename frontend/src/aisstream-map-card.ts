@@ -1396,8 +1396,8 @@ if (!customElements.get("aisstream-map-card")) {
   (window as any).customCards = (window as any).customCards || [];
   (window as any).customCards.push({
     type: "aisstream-map-card",
-    name: "AIS Map",
-    description: "Live ship positions and tracks from the AIS Map integration",
+    name: "Open Waters AIS",
+    description: "Live ship positions and tracks from the Open Waters AIS integration",
     preview: false,
     documentationURL: "https://github.com/hlgirard/ha-aisstream",
   });

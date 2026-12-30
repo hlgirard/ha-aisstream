@@ -41,7 +41,7 @@ def _get_hub(
     connection.send_error(
         msg["id"],
         websocket_api.ERR_NOT_FOUND,
-        "No loaded AIS Map entry" + (f" with id {entry_id}" if entry_id else ""),
+        "No loaded Open Waters AIS entry" + (f" with id {entry_id}" if entry_id else ""),
     )
     return None
 
