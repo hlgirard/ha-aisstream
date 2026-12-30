@@ -1,8 +1,8 @@
-# AISStream for Home Assistant
+# AIS Map for Home Assistant
 
-Live AIS ship tracking for Home Assistant using [aisstream.io](https://aisstream.io), with a map card that shows ships and their tracks over OpenSeaMap.
+Live AIS ship tracking for Home Assistant using [Open Waters AIS](https://openwaters.io/ais/), with a map card that shows ships and their tracks over OpenSeaMap.
 
-- Monitors one or more regions (one config entry each) over a single aisstream.io websocket per region.
+- Monitors one or more regions (one config entry each) over a single Open Waters AIS websocket per region.
 - Stores thinned tracks in a local SQLite file, so tracks survive restarts.
 - **Favorite vessels** (by MMSI) get a device tracker, a status sensor, speed and last-seen sensors, and their own track retention, up to **unlimited**.
 - The bundled **`custom:aisstream-map-card`** card draws ship icons (pentagons pointing along the heading) colored by type, fading tracks, popups with vessel details, a category legend/filter, and full history for favorites.
@@ -15,7 +15,7 @@ Live AIS ship tracking for Home Assistant using [aisstream.io](https://aisstream
 
 [![Open your Home Assistant instance and open this repository in the Marketplace.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=hlgirard&repository=ha-aisstream&category=integration)
 
-1. In Home Assistant, open the **Marketplace** and search for **AISStream**.
+1. In Home Assistant, open the **Marketplace** and search for **AIS Map**.
 2. Open it and select **Download**.
 3. Restart Home Assistant.
 
@@ -38,15 +38,15 @@ Copy `custom_components/aisstream` into your Home Assistant
 
 ### Setup
 
-Go to **Settings → Devices & services → Add integration → AISStream**. Enter your free aisstream.io API key, a region name and a circle on the map. The bounding box of the circle is monitored.
+Go to **Settings → Devices & services → Add integration → AIS Map**. Enter your free [Open Waters AIS token](https://openwaters.io/ais/) (create a free account to get one; it never expires), a region name and a circle on the map. The bounding box of the circle is monitored.
 
-The first connection can take up to a minute. The aisstream.io handshake currently takes 7–16 s.
+The first connection can take up to a minute.
 
 No Lovelace resource needs to be added: the integration serves and registers the card itself.
 
 ## Map card
 
-Add the card from the dashboard's card picker ("AIS ship map"); all options are available in its visual editor. In YAML:
+Add the card from the dashboard's card picker ("AIS Map"); all options are available in its visual editor. In YAML:
 
 ```yaml
 type: custom:aisstream-map-card
@@ -93,7 +93,7 @@ Per region:
 | `sensor.<region>_last_message` | Last message time (diagnostic) |
 | `binary_sensor.<region>_connected` | Subscription status (diagnostic). Attribute `last_error` |
 
-The vessel count sensors become unavailable once the connection has been down for 5 minutes (reconnects normally take 10–20 s); the diagnostic sensors stay available, so you can see when the last message arrived. A server that is slow to confirm counts as a connection problem, not a rejected key. Losing and regaining the connection is logged at info level. If aisstream.io rejects the subscription 5 times in a row, which is how it reacts to a bad API key, Home Assistant asks you to re-enter the key (*Settings → Devices & services*). The prompt disappears on its own if the connection comes back.
+The vessel count sensors become unavailable once the connection has been down for 5 minutes (reconnects normally take 10–20 s); the diagnostic sensors stay available, so you can see when the last message arrived. A server that is slow to confirm counts as a connection problem, not a rejected token. Losing and regaining the connection is logged at info level. If Open Waters AIS rejects the subscription 5 times in a row, which is how it reacts to a bad token, Home Assistant asks you to re-enter the token (*Settings → Devices & services*). The prompt disappears on its own if the connection comes back.
 
 Per favorite vessel (one device each): `device_tracker.<name>` (works with zones and the stock map), `sensor.<name>_status`, `sensor.<name>_speed`, `sensor.<name>_last_seen`, and `button.<name>_purge_track_history`.
 
@@ -135,3 +135,5 @@ cd frontend && npm install && npm run typecheck && npm run build   # writes cust
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+AIS data comes from [Open Waters AIS](https://openwaters.io/ais/) and is credited on the map card. Each upstream source keeps its own license (Norwegian NLOD, Finnish CC BY 4.0, volunteer receptions CC0/ODbL, AISHub with attribution); see the [Open Waters data terms](https://openwaters.io/ais/) for the attribution strings to carry when sharing data.

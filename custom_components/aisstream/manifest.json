@@ -1,6 +1,6 @@
 {
   "domain": "aisstream",
-  "name": "AISStream",
+  "name": "AIS Map",
   "codeowners": [
     "@hlgirard"
   ],
@@ -15,5 +15,5 @@
   "iot_class": "cloud_push",
   "issue_tracker": "https://github.com/hlgirard/ha-aisstream/issues",
   "requirements": [],
-  "version": "0.1.11"
+  "version": "0.2.0"
 }

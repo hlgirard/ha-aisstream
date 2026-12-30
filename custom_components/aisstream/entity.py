@@ -1,4 +1,4 @@
-"""Base entities for AISStream."""
+"""Base entities for AIS Map."""
 
 from __future__ import annotations
 
@@ -17,10 +17,10 @@ def region_device_info(hub: AisStreamHub) -> DeviceInfo:
     return DeviceInfo(
         identifiers={(DOMAIN, hub.entry.entry_id)},
         name=hub.region_name,
-        manufacturer="aisstream.io",
+        manufacturer="Open Waters AIS",
         model="AIS region",
         entry_type=DeviceEntryType.SERVICE,
-        configuration_url="https://aisstream.io",
+        configuration_url="https://openwaters.io/ais/",
     )
 
 

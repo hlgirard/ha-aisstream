@@ -1,4 +1,4 @@
-"""Constants for the AISStream integration."""
+"""Constants for the AIS Map integration."""
 
 from __future__ import annotations
 
@@ -6,7 +6,8 @@ from typing import Final
 
 DOMAIN: Final = "aisstream"
 
-WS_URL: Final = "wss://stream.aisstream.io/v0/stream"
+WS_URL: Final = "wss://ais.openwaters.io/v0/stream"
+PROVIDER_URL: Final = "https://openwaters.io/ais/"
 
 # Observed handshakes take 7-16 s, so be generous.
 CONNECT_TIMEOUT: Final = 45
@@ -21,8 +22,8 @@ IDLE_TIMEOUT: Final = 900
 BACKOFF_INITIAL: Final = 2.0
 BACKOFF_MAX: Final = 300.0
 STABLE_CONNECTION: Final = 60.0
-# aisstream.io rejects a bad API key by closing the socket before confirming.
-# After this many rejections in a row, ask the user to re-enter the key.
+# Open Waters rejects a bad token by closing the socket before confirming.
+# After this many rejections in a row, ask the user to re-enter the token.
 AUTH_FAIL_THRESHOLD: Final = 5
 # Region entities become unavailable after this long without a connection
 # (reconnect handshakes take 7-16 s, so short blips don't count).
