@@ -65,6 +65,28 @@ interface VesselEntry {
   trackKey?: string;
 }
 
+function sourceLabel(source: string): string {
+  switch (source.split(":")[0]) {
+    case "aishub":
+      return "AISHub";
+    case "digitraffic":
+      return "Digitraffic (Finland)";
+    case "barentswatch":
+    case "kystverket":
+      return "Kystverket (Norway)";
+    case "aisstream":
+      return "aisstream.io";
+    case "station":
+      return "AIS station";
+    case "udp":
+    case "mmsi":
+    case "peer":
+      return "Volunteer receiver";
+    default:
+      return source;
+  }
+}
+
 class AisStreamMapCard extends LitElement {
   static properties = {
     hass: { attribute: false },
@@ -870,6 +892,10 @@ class AisStreamMapCard extends LitElement {
     if (d.destination) add("Destination", `${d.destination}${d.eta ? ` (ETA ${d.eta})` : ""}`);
     if (d.length) add("Size", `${d.length} × ${d.beam ?? "?"} m${d.draught ? `, draught ${d.draught} m` : ""}`);
     if (d.last_seen) add("Last seen", relativeTime(now - d.last_seen));
+    if (d.position_ts) add("Position reported", relativeTime(now - d.position_ts));
+    if (d.source) {
+      add("Source", `${sourceLabel(d.source)}${d.synthesized ? " (reconstructed)" : ""}`);
+    }
     return rows;
   }
 
@@ -881,8 +907,9 @@ class AisStreamMapCard extends LitElement {
     const title = escapeHtml(this._displayName(mmsi));
     const subtitle = fav?.alias && d.name ? `<div class="sub">${escapeHtml(d.name)}</div>` : "";
     const star = d.favorite ? '<span class="star" title="Favorite">★</span>' : "";
+    const attrib = d.attribution ? `<div class="attrib">${escapeHtml(d.attribution)}</div>` : "";
     return `<div class="title">${title} ${star}</div>${subtitle}
-      <table>${this._popupRows(mmsi).join("")}</table>`;
+      <table>${this._popupRows(mmsi).join("")}</table>${attrib}`;
   }
 
   /** Update the open popup's details in place, leaving the history controls
@@ -1249,6 +1276,11 @@ class AisStreamMapCard extends LitElement {
       .ais-popup .sub {
         color: var(--secondary-text-color, #666);
         margin-bottom: 4px;
+      }
+      .ais-popup .attrib {
+        color: var(--secondary-text-color, #666);
+        font-size: 11px;
+        margin-top: 4px;
       }
       .ais-popup .star {
         color: ${unsafeCSS(FAVORITE_COLOR)};

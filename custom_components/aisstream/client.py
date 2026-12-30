@@ -85,7 +85,13 @@ def _to_envelope(ev: dict[str, Any]) -> dict[str, Any] | None:
     return {
         "MessageType": mtype,
         "Message": {mtype: message},
-        "MetaData": {"MMSI": ev.get("mmsi") or message.get("UserID"), "time_utc": ev.get("time")},
+        "MetaData": {
+            "MMSI": ev.get("mmsi") or message.get("UserID"),
+            "time_utc": ev.get("time"),
+            "Source": ev.get("source"),
+            "Attribution": ev.get("attribution"),
+            "Synthesized": bool(ev.get("synthesized")),
+        },
     }
 
 
