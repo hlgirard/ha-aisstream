@@ -633,7 +633,8 @@ class AisStreamMapCard extends LitElement {
   private _isVisible(entry: VesselEntry, now: number): boolean {
     if (!this._passesFilters(entry, now)) return false;
     const d = entry.data;
-    return (d.favorite && !!this._config!.show_favorites) || !this._hidden.has(d.category);
+    // Favorites stay visible even when their category is hidden in the legend.
+    return d.favorite || !this._hidden.has(d.category);
   }
 
   private _redraw(): void {
@@ -893,9 +894,7 @@ class AisStreamMapCard extends LitElement {
     if (d.length) add("Size", `${d.length} × ${d.beam ?? "?"} m${d.draught ? `, draught ${d.draught} m` : ""}`);
     if (d.last_seen) add("Last seen", relativeTime(now - d.last_seen));
     if (d.position_ts) add("Position reported", relativeTime(now - d.position_ts));
-    if (d.source) {
-      add("Source", `${sourceLabel(d.source)}${d.synthesized ? " (reconstructed)" : ""}`);
-    }
+    if (d.source) add("Source", sourceLabel(d.source));
     return rows;
   }
 
