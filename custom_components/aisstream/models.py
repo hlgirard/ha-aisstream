@@ -49,6 +49,10 @@ class Vessel:
     eta: str | None = None
     draught: float | None = None
     ais_class: str | None = None
+    # Source of the latest message (Open Waters v1 metadata)
+    source: str | None = None
+    attribution: str | None = None
+    synthesized: bool = False
     # Latest position (always updated, unthinned)
     lat: float | None = None
     lon: float | None = None
@@ -165,6 +169,9 @@ class Vessel:
             "eta": self.eta,
             "draught": self.draught,
             "ais_class": self.ais_class,
+            "source": self.source,
+            "attribution": self.attribution,
+            "synthesized": self.synthesized,
             # Persisted so a restart doesn't flip the status to an inferred value.
             "nav_status": self.nav_status,
         }
@@ -181,6 +188,9 @@ class Vessel:
         self.eta = data.get("eta")
         self.draught = data.get("draught")
         self.ais_class = data.get("ais_class")
+        self.source = data.get("source")
+        self.attribution = data.get("attribution")
+        self.synthesized = bool(data.get("synthesized"))
         self.nav_status = data.get("nav_status")
 
     def summary(self) -> dict[str, Any]:
@@ -209,6 +219,9 @@ class Vessel:
             "slow_since": _ts(self.slow_since),
             "position_ts": _ts(self.position_ts),
             "last_seen": _ts(self.last_seen),
+            "source": self.source,
+            "attribution": self.attribution,
+            "synthesized": self.synthesized,
         }
 
 
@@ -361,6 +374,10 @@ def apply_message(vessel: Vessel, msg: dict[str, Any], ts: float) -> ParsedMessa
     meta = msg.get("MetaData") or {}
     vessel.last_seen = max(vessel.last_seen, ts)
     before = vessel.static_dict()
+    if meta.get("Source"):
+        vessel.source = meta["Source"]
+        vessel.attribution = meta.get("Attribution")
+        vessel.synthesized = bool(meta.get("Synthesized"))
     position: TrackPoint | None = None
 
     if mtype in POSITION_TYPES:

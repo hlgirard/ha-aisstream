@@ -24,6 +24,9 @@ export interface VesselSummary {
   slow_since?: number | null;
   position_ts: number | null;
   last_seen: number | null;
+  source: string | null;
+  attribution: string | null;
+  synthesized: boolean;
   favorite: boolean;
   status?: string | null;
   track?: TrackTriple[];

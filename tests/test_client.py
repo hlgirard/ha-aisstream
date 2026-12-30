@@ -29,6 +29,9 @@ def _event(mmsi: int, msg_type: str = "PositionReport") -> dict[str, Any]:
         "msg_type": msg_type,
         "mmsi": mmsi,
         "time": "2026-12-30T19:24:29.123456789Z",
+        "source": "station:test",
+        "attribution": "Open Waters AIS (https://openwaters.io/ais/)",
+        "synthesized": False,
         "message": {"UserID": mmsi, "Latitude": 42.3, "Longitude": -71.0, "Valid": True},
     }
 
@@ -227,10 +230,10 @@ async def test_unsubscribed_types_are_filtered() -> None:
 
     received: list = []
     server = await _start("mixed", received)
-    handled: list[tuple[str, int]] = []
+    handled: list[dict[str, Any]] = []
 
     def on_message(m: dict[str, Any], ts: float) -> None:
-        handled.append((m["MessageType"], m["MetaData"]["MMSI"]))
+        handled.append(m)
 
     async with aiohttp.ClientSession() as session:
         with patch.object(client_mod, "WS_URL", _url(server)):
@@ -246,7 +249,13 @@ async def test_unsubscribed_types_are_filtered() -> None:
             task.cancel()
             with pytest.raises(asyncio.CancelledError):
                 await task
-    assert handled == [("PositionReport", 100)]
+    assert len(handled) == 1
+    env = handled[0]
+    assert env["MessageType"] == "PositionReport"
+    assert env["MetaData"]["MMSI"] == 100
+    assert env["MetaData"]["Source"] == "station:test"
+    assert env["MetaData"]["Attribution"] == "Open Waters AIS (https://openwaters.io/ais/)"
+    assert env["MetaData"]["Synthesized"] is False
     await server.close()
 
 

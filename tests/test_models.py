@@ -174,6 +174,28 @@ def test_nav_status_persisted_in_static() -> None:
     assert restored.status(1000.0, 1800) == "moored"
 
 
+def test_source_metadata() -> None:
+    """Open Waters v1 source, attribution and synthesized flags flow through."""
+    v = Vessel(367164250)
+    msg = _pos()
+    msg["MetaData"]["Source"] = "aishub"
+    msg["MetaData"]["Attribution"] = "Open Waters AIS (https://openwaters.io/ais/). AISHub (https://www.aishub.net)"
+    msg["MetaData"]["Synthesized"] = True
+    apply_message(v, msg, 1000.0)
+    assert v.source == "aishub"
+    assert v.attribution is not None and "AISHub" in v.attribution
+    assert v.synthesized is True
+    summary = v.summary()
+    assert summary["source"] == "aishub" and summary["synthesized"] is True
+    restored = Vessel(367164250)
+    restored.load_static(v.static_dict())
+    assert restored.source == "aishub" and restored.attribution == v.attribution
+    assert restored.synthesized is True
+    # Envelopes without source metadata (old fixtures) leave the fields alone.
+    apply_message(v, _pos(), 1001.0)
+    assert v.source == "aishub" and v.synthesized is True
+
+
 def test_reported_underway_but_slow_is_stopped() -> None:
     """Crews often leave 'under way' set while alongside: below 0.5 kn it's 'stopped'."""
     v = Vessel(5)
