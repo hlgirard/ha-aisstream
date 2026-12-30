@@ -283,7 +283,7 @@ class AisStreamMapCard extends LitElement {
   private _baseDef(key: string): TileDef {
     const cfg = this._config!;
     if (key === "custom") {
-      return { url: cfg.tile_url!, attribution: cfg.tile_attribution ?? "", maxZoom: 19 };
+      return { url: cfg.tile_url!, attribution: escapeHtml(cfg.tile_attribution ?? ""), maxZoom: 19 };
     }
     if (key === "osm") {
       return {
