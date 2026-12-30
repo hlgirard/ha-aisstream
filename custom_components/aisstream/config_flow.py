@@ -61,7 +61,7 @@ async def _validate(flow: ConfigFlow, api_key: str, boxes: list) -> dict[str, st
     errors: dict[str, str] = {}
     try:
         await validate_subscription(
-            async_get_clientsession(flow.hass), build_subscription(api_key, boxes)
+            async_get_clientsession(flow.hass), build_subscription(boxes), token=api_key
         )
     except InvalidSubscription:
         errors["base"] = "invalid_auth"
@@ -85,7 +85,7 @@ class AisStreamConfigFlow(ConfigFlow, domain=DOMAIN):
             loc = user_input[CONF_LOCATION]
             radius = float(loc.get("radius") or DEFAULT_RADIUS_M)
             boxes = [circle_to_box(loc["latitude"], loc["longitude"], radius)]
-            api_key = user_input[CONF_API_KEY].strip()
+            api_key = user_input.get(CONF_API_KEY, "").strip()
             self._async_abort_entries_match({CONF_API_KEY: api_key, CONF_BOXES: boxes})
             errors = await _validate(self, api_key, boxes)
             if not errors:
@@ -113,7 +113,7 @@ class AisStreamConfigFlow(ConfigFlow, domain=DOMAIN):
         default_key = existing[0].data[CONF_API_KEY] if existing else ""
         schema = vol.Schema(
             {
-                vol.Required(CONF_API_KEY, default=default_key): TextSelector(
+                vol.Optional(CONF_API_KEY, default=default_key): TextSelector(
                     TextSelectorConfig(type=TextSelectorType.PASSWORD)
                 ),
                 vol.Required(CONF_REGION_NAME, default="Home waters"): TextSelector(),
@@ -145,7 +145,7 @@ class AisStreamConfigFlow(ConfigFlow, domain=DOMAIN):
         entry = self._get_reauth_entry()
         errors: dict[str, str] = {}
         if user_input is not None:
-            api_key = user_input[CONF_API_KEY].strip()
+            api_key = user_input.get(CONF_API_KEY, "").strip()
             errors = await _validate(self, api_key, entry.data[CONF_BOXES])
             if not errors:
                 if api_key == entry.data[CONF_API_KEY]:
@@ -160,7 +160,7 @@ class AisStreamConfigFlow(ConfigFlow, domain=DOMAIN):
             step_id="reauth_confirm",
             data_schema=vol.Schema(
                 {
-                    vol.Required(CONF_API_KEY): TextSelector(
+                    vol.Optional(CONF_API_KEY): TextSelector(
                         TextSelectorConfig(type=TextSelectorType.PASSWORD)
                     )
                 }
@@ -179,7 +179,7 @@ class AisStreamConfigFlow(ConfigFlow, domain=DOMAIN):
             loc = user_input[CONF_LOCATION]
             radius = float(loc.get("radius") or DEFAULT_RADIUS_M)
             boxes = [circle_to_box(loc["latitude"], loc["longitude"], radius)]
-            api_key = user_input[CONF_API_KEY].strip()
+            api_key = user_input.get(CONF_API_KEY, "").strip()
             if any(
                 other.entry_id != entry.entry_id
                 and other.data.get(CONF_API_KEY) == api_key
@@ -207,7 +207,9 @@ class AisStreamConfigFlow(ConfigFlow, domain=DOMAIN):
                 )
         schema = vol.Schema(
             {
-                vol.Required(CONF_API_KEY, default=entry.data[CONF_API_KEY]): TextSelector(
+                vol.Optional(
+                    CONF_API_KEY, default=entry.data.get(CONF_API_KEY, "")
+                ): TextSelector(
                     TextSelectorConfig(type=TextSelectorType.PASSWORD)
                 ),
                 vol.Required(

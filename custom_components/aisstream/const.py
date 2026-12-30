@@ -6,13 +6,15 @@ from typing import Final
 
 DOMAIN: Final = "aisstream"
 
-WS_URL: Final = "wss://ais.openwaters.io/v0/stream"
+WS_URL: Final = "wss://ais.openwaters.io/v1/stream"
 PROVIDER_URL: Final = "https://openwaters.io/ais/"
+# The v1 API requires a User-Agent naming the app and a contact URL.
+USER_AGENT: Final = "ais-map (https://github.com/hlgirard/ha-aisstream)"
 
 # Observed handshakes take 7-16 s, so be generous.
 CONNECT_TIMEOUT: Final = 45
 # The server must receive the subscription within 3 s of the handshake; we send it
-# immediately. This is how long we wait for the SubscriptionConfirmation.
+# immediately. This is how long we wait for the welcome frame.
 CONFIRM_TIMEOUT: Final = 15
 HEARTBEAT: Final = 30
 # Dead links are caught by the websocket heartbeat (aiohttp consumes pongs, so

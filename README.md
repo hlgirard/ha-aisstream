@@ -38,7 +38,7 @@ Copy `custom_components/aisstream` into your Home Assistant
 
 ### Setup
 
-Go to **Settings → Devices & services → Add integration → AIS Map**. Enter your free [Open Waters AIS token](https://openwaters.io/ais/) (create a free account to get one; it never expires), a region name and a circle on the map. The bounding box of the circle is monitored.
+Go to **Settings → Devices & services → Add integration → AIS Map**. Enter a region name and a circle on the map; the bounding box of the circle is monitored. Optionally enter a free [Open Waters AIS token](https://openwaters.io/ais/) (create a free account to get one; it never expires) for higher stream limits — without a token the integration listens anonymously.
 
 The first connection can take up to a minute.
 

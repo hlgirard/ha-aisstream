@@ -60,7 +60,24 @@ async def test_user_flow(hass: HomeAssistant) -> None:
     box = result["data"][CONF_BOXES][0]
     assert box[0][0] > 42.335 > box[1][0]
     sub = validate.call_args.args[1]
-    assert sub["APIKey"] == API_KEY and sub["BoundingBoxes"] == result["data"][CONF_BOXES]
+    assert sub["type"] == "subscribe"
+    assert sub["bbox"] == [[box[1][0], box[0][1], box[0][0], box[1][1]]]
+    assert validate.call_args.kwargs["token"] == API_KEY
+
+
+async def test_user_flow_anonymous(hass: HomeAssistant) -> None:
+    """The token is optional: without one the region listens anonymously."""
+    result = await hass.config_entries.flow.async_init(DOMAIN, context={"source": config_entries.SOURCE_USER})
+    assert result["type"] is FlowResultType.FORM
+    data = {k: v for k, v in USER_INPUT.items() if k != CONF_API_KEY}
+    with (
+        patch(VALIDATE, AsyncMock()) as validate,
+        patch("custom_components.aisstream.async_setup_entry", return_value=True),
+    ):
+        result = await hass.config_entries.flow.async_configure(result["flow_id"], data)
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert result["data"][CONF_API_KEY] == ""
+    assert validate.call_args.kwargs["token"] == ""
 
 
 @pytest.mark.parametrize(
