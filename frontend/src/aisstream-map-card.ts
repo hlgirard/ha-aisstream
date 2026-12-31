@@ -934,11 +934,11 @@ class AisStreamMapCard extends LitElement {
         .join("");
       history = `<div class="history"><span>History</span>${buttons}</div>`;
     }
-    const link = `https://www.marinetraffic.com/en/ais/details/ships/mmsi:${d.mmsi}`;
+    const link = `https://www.vesselfinder.com/vessels/details/${d.mmsi}`;
     return `<div class="ais-popup">
       <div class="ais-popup-body">${this._popupBody(mmsi)}</div>
       ${history}
-      <a href="${link}" target="_blank" rel="noopener noreferrer">MarineTraffic ↗</a>
+      <a href="${link}" target="_blank" rel="noopener noreferrer">VesselFinder ↗</a>
     </div>`;
   }
 
